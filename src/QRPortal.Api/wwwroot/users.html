@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users | TriSquare QR Portal</title>
+  <link rel="icon" href="/assets/trisquare-logo.jpg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="content" class="content">
+    <div class="page-head"><h2>Users</h2><p class="muted">Administrator accounts of the portal.</p></div>
+    <section class="card">
+      <div class="toolbar">
+        <button id="add" class="btn" type="button">Add administrator</button>
+        <span id="count" class="muted"></span>
+      </div>
+      <p id="list-msg" role="status" hidden></p>
+      <div id="list" class="table-wrap"><p class="empty">Loading&hellip;</p></div>
+    </section>
+
+    <dialog id="dlg" aria-labelledby="dlg-title">
+      <form id="form" method="dialog" novalidate>
+        <h3 id="dlg-title">Add administrator</h3>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="field"><label for="f-user">User name</label><input id="f-user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" required></div>
+        <div class="field"><label for="f-name">Display name</label><input id="f-name" type="text" autocomplete="off" maxlength="200" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="off" maxlength="256" required></div>
+        <div class="field">
+          <label for="f-pass">Initial password</label>
+          <input id="f-pass" type="password" autocomplete="new-password" maxlength="128" required>
+          <p class="help">At least 10 characters, three of: lowercase, uppercase, digit, symbol. Share it securely; the user can change it under My account.</p>
+        </div>
+        <p class="help">The account gets the Administrator role: full access to the Administrator portal.</p>
+        <div class="actions">
+          <button id="cancel" class="btn-light" type="button">Cancel</button>
+          <button id="save" class="btn" type="submit">Create administrator</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/users.js" defer></script>
+</body>
+</html>
+

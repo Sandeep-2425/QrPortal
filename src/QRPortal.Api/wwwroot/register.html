@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Register | TriSquare QR Traceability Portal</title>
+  <link rel="icon" href="/assets/trisquare-logo.jpg">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Brand panel: same as the sign-in page -->
+    <aside class="brand" aria-label="TriSquare">
+      <div class="brand__inner">
+        <div class="brand__mark">
+          <div class="logo-card"><img src="/assets/trisquare-logo.jpg" alt="TriSquare - Intelligence in Reliability" width="120" height="120"></div>
+          <div class="brand__name"><strong>TriSquare</strong><span>QR Traceability Portal</span></div>
+        </div>
+        <h1 class="brand__title">Request your<br><span>portal account.</span></h1>
+        <p class="brand__lead">Fill in your details. An administrator checks every request before the account can sign in.</p>
+        <ul class="brand__points">
+          <li><span class="dot dot--green"></span>Submit your details once</li>
+          <li><span class="dot dot--red"></span>An administrator reviews and approves</li>
+          <li><span class="dot dot--grey"></span>Then sign in with the login ID you chose</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <section class="card" aria-labelledby="reg-title">
+        <header class="card__head">
+          <p class="eyebrow">New account request</p>
+          <h2 id="reg-title">Register</h2>
+          <p class="muted" id="reg-lead">Your account will be active once an administrator approves it.</p>
+        </header>
+        <p class="portal-chip" id="reg-chip" hidden></p>
+
+        <!-- Shown for any portal other than Primary Customer, Secondary Customer and Auditor: administrators are never self-registered. -->
+        <div id="not-allowed" hidden>
+          <p class="error">Self-registration is available only for Primary Customers, Secondary Customers and Auditors. Administrator accounts are created by an administrator.</p>
+        </div>
+
+        <form id="reg-form" novalidate hidden>
+          <p id="reg-ok" class="success" role="status" hidden></p>
+          <p id="reg-error" class="error" role="alert" hidden></p>
+
+          <div class="field" data-only="secondary">
+            <label for="primarySearch">Your Supplier (Primary Customer) <span class="req" aria-hidden="true">*</span></label>
+            <input id="primarySearch" type="search" maxlength="100" autocomplete="off" placeholder="Type at least 3 letters of the name" aria-describedby="help-primaryCustomerId">
+            <select id="primaryCustomerId" name="primaryCustomerId" aria-label="Primary customer" required>
+              <option value="">Search above, then choose your supplier</option>
+            </select>
+            <p class="help" id="help-primaryCustomerId">The company you buy from. It reviews your request together with TriSquare.</p>
+            <p class="field-error" id="err-primaryCustomerId" hidden></p>
+          </div>
+
+          <div class="field" data-only="primary secondary">
+            <label for="companyName">Customer / Company Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="companyName" name="companyName" type="text" maxlength="200" autocomplete="organization" required>
+            <p class="field-error" id="err-companyName" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="name" id="name-label">Contact Person Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" maxlength="200" autocomplete="name" required>
+            <p class="field-error" id="err-name" hidden></p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" maxlength="256" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+              <p class="field-error" id="err-email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+              <input id="mobile" name="mobile" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required>
+              <p class="field-error" id="err-mobile" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="userName">Login ID <span class="req" aria-hidden="true">*</span></label>
+            <input id="userName" name="userName" type="text" maxlength="100" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="help-userName" required>
+            <p class="help" id="help-userName">3 to 100 characters: letters, digits and . _ - @</p>
+            <p class="field-error" id="err-userName" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <div class="pw">
+              <input id="password" name="password" type="password" maxlength="128" autocomplete="new-password" aria-describedby="help-password" required>
+              <button type="button" id="toggle-pw" class="pw__toggle" aria-label="Show passwords" aria-pressed="false">
+                <svg class="eye eye--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye eye--closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.5 0 10.5 6 10.5 6a17 17 0 0 1-3.2 3.7M6.6 7.6C3.4 9.4 1.5 12 1.5 12S5.5 19 12 19a10.6 10.6 0 0 0 4.3-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <p class="help" id="help-password">At least 10 characters, with three of: lowercase, uppercase, digit, symbol. Must not contain your login ID.</p>
+            <p class="field-error" id="err-password" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password <span class="req" aria-hidden="true">*</span></label>
+            <input id="confirmPassword" name="confirmPassword" type="password" maxlength="128" autocomplete="new-password" required>
+            <p class="field-error" id="err-confirmPassword" hidden></p>
+          </div>
+
+          <button id="reg-submit" type="submit" class="btn">
+            <span class="btn__label">Submit registration</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="alt-link">Already registered? <a id="signin-link" href="/">Sign in</a></p>
+      </section>
+      <p class="legal muted">&copy; TriSquare Switchgears &middot; Intelligence in Reliability</p>
+    </main>
+  </div>
+  <script src="/js/register.js" defer></script>
+</body>
+</html>

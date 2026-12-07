@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sign in | TriSquare QR Traceability Portal</title>
+  <link rel="icon" href="/assets/trisquare-logo.jpg">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Brand panel -->
+    <aside class="brand" aria-label="TriSquare">
+      <div class="brand__inner">
+        <div class="brand__mark">
+          <div class="logo-card"><img src="/assets/trisquare-logo.jpg" alt="TriSquare - Intelligence in Reliability" width="120" height="120"></div>
+          <div class="brand__name"><strong>TriSquare</strong><span>QR Traceability Portal</span></div>
+        </div>
+        <h1 class="brand__title">Every panel traced.<br><span>Every document secured.</span></h1>
+        <p class="brand__lead">One secure place for your orders, product QR codes and project documents, integrated with SAP Business One.</p>
+        <ul class="brand__facts">
+          <li><strong>4</strong><span>Access portals</span></li>
+          <li><strong>1</strong><span>QR code per panel</span></li>
+          <li><strong>4</strong><span>Document folders per QR</span></li>
+        </ul>
+        <ul class="brand__points">
+          <li><span class="dot dot--green"></span>Integrated with SAP Business One</li>
+          <li><span class="dot dot--red"></span>Documents open only with the right access</li>
+          <li><span class="dot dot--grey"></span>Complete history of every scan and change</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Sign-in panel -->
+    <main class="panel">
+      <section class="card" aria-labelledby="signin-title">
+        <header class="card__head">
+          <p class="eyebrow">Secure sign-in</p>
+          <h2 id="signin-title">Welcome back</h2>
+          <p class="muted">Choose your portal, then sign in with the account issued to you.</p>
+        </header>
+
+        <!-- One login panel per portal. The tab chosen is sent with the sign-in and checked by the server. -->
+        <div class="tabs" role="tablist" aria-label="Portal">
+          <button type="button" role="tab" class="tab" id="tab-Administrator" data-portal="Administrator" aria-controls="login-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></svg>Administrator</button>
+          <button type="button" role="tab" class="tab" id="tab-PrimaryCustomer" data-portal="PrimaryCustomer" aria-controls="login-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13 M9 21v-6h6v6"/></svg>Primary Customer</button>
+          <button type="button" role="tab" class="tab" id="tab-SecondaryCustomer" data-portal="SecondaryCustomer" aria-controls="login-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Secondary Customer</button>
+          <button type="button" role="tab" class="tab" id="tab-Auditor" data-portal="Auditor" aria-controls="login-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M9 13l2 2 4-4"/></svg>Auditor</button>
+        </div>
+
+        <form id="login-form" role="tabpanel" novalidate>
+          <p id="portal-desc" class="portal-desc"></p>
+
+          <div class="field">
+            <label for="username">Login ID</label>
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+              <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none"
+                     spellcheck="false" maxlength="100" placeholder="Enter your login ID" required autofocus>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw input-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required>
+              <button type="button" id="toggle-pw" class="pw__toggle" aria-label="Show password" aria-pressed="false">
+                <svg class="eye eye--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye eye--closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.5 0 10.5 6 10.5 6a17 17 0 0 1-3.2 3.7M6.6 7.6C3.4 9.4 1.5 12 1.5 12S5.5 19 12 19a10.6 10.6 0 0 0 4.3-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <p id="caps" class="hint" hidden>Caps Lock is on.</p>
+          </div>
+
+          <p id="info" class="success" role="status" hidden></p>
+          <p id="error" class="error" role="alert" aria-live="assertive" hidden></p>
+
+          <button id="submit" type="submit" class="btn" disabled>
+            <span class="btn__label" id="submit-label">Sign in</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Self-registration: Primary Customer and Auditor panels only (login.js shows it for those two tabs). -->
+        <p id="register" class="register" hidden><span id="register-text">New Customer?</span> <a id="register-link" href="/register.html?portal=primary">Register Here</a></p>
+
+        <p class="foot muted">Forgot your password? Contact your administrator. Scanning a product QR code needs no login, and documents are never public.</p>
+      </section>
+      <p class="legal muted">&copy; TriSquare Switchgears &middot; Intelligence in Reliability</p>
+    </main>
+  </div>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>

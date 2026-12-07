@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Product information | TriSquare QR Portal</title>
+  <link rel="icon" href="/assets/trisquare-logo.jpg">
+  <link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand"><img src="/assets/trisquare-logo.jpg" alt="TriSquare" width="44" height="44"><div><strong>TriSquare</strong><span>Product information</span></div></header>
+    <p id="offline" class="banner" hidden>You are offline. Showing the last information saved on this device.</p>
+    <section class="card" id="product" aria-live="polite"><p class="state">Checking QR code&hellip;</p></section>
+    <section class="card" id="docs" hidden>
+      <h2>Documents</h2>
+      <p class="muted">Documents are not public. Enter the document password to open them.</p>
+      <form id="pw-form" novalidate>
+        <label for="pw">Document password</label>
+        <input id="pw" type="password" autocomplete="off" maxlength="128" required>
+        <p id="pw-msg" class="msg" role="alert" hidden></p>
+        <button class="btn" type="submit">Open documents</button>
+      </form>
+    </section>
+    <p class="legal">&copy; TriSquare Switchgears &middot; Intelligence in Reliability</p>
+  </main>
+  <script src="/js/qr-public.js" defer></script>
+</body>
+</html>
